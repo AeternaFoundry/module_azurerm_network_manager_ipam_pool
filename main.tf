@@ -9,5 +9,15 @@ resource "azurerm_network_manager_ipam_pool" "network_manager_ipam_pools" {
   display_name       = each.value.display_name
   parent_pool_name   = each.value.parent_pool_name
   tags               = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
