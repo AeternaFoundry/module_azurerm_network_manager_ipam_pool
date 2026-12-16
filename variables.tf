@@ -45,6 +45,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.network_manager_ipam_pools : (
+        length(trimspace(v.location)) > 0
+      )
+    ])
+    error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.network_manager_ipam_pools : (
         v.display_name == null || (can(regex("^[a-zA-Z0-9\\_\\.\\-]{1,64}$", v.display_name)))
       )
     ])
@@ -74,6 +82,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 7 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 6 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
